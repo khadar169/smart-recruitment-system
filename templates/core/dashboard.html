@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>Live Scam Monitor</h2>
+    
+    <div class="stats-grid">
+        <div class="stat-card glass-panel">
+            <h3>Total Reports</h3>
+            <p class="count">{{ total_reports }}</p>
+        </div>
+        <div class="stat-card glass-panel success">
+            <h3>Verified Offers</h3>
+            <p class="count">{{ verified_offers }}</p>
+        </div>
+        <div class="stat-card glass-panel danger">
+            <h3>Scam/Suspicious</h3>
+            <p class="count">{{ scam_offers }}</p>
+        </div>
+    </div>
+
+    <div class="recent-reports glass-panel">
+        <h3>Recent Fraud Reports</h3>
+        <ul>
+            {% for report in recent_reports %}
+            <li>
+                <strong>{{ report.company_name }}</strong> - {{ report.scam_reason|truncatechars:50 }}
+                <span class="date">{{ report.created_at|date:"M d" }}</span>
+            </li>
+            {% empty %}
+            <li>No recent reports.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

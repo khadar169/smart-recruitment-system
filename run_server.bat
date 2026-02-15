@@ -1,0 +1,6 @@
+@echo off
+echo Starting Smart Recruitment System...
+echo Please wait...
+cd /d "%~dp0"
+python manage.py runserver
+pause

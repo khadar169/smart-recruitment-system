@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container glass-panel">
+    <h2><i class="fas fa-user-shield"></i> Report Fake Recruitment</h2>
+    <form method="post" class="styled-form">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn-3d danger">Submit Report</button>
+    </form>
+</div>
+{% endblock %}

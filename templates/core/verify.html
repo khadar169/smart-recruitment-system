@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container glass-panel">
+    <h2><i class="fas fa-search"></i> Verify Offer Letter</h2>
+    <p>Enter the Unique Offer ID found at the bottom of the letter.</p>
+    
+    <form method="post" class="styled-form">
+        {% csrf_token %}
+        <div class="form-group">
+            <input type="text" name="unique_id" placeholder="e.g. 550e8400-e29b..." required class="input-3d">
+        </div>
+        {% if error %}
+        <div class="error-msg">{{ error }}</div>
+        {% endif %}
+        <button type="submit" class="btn-3d secondary">Verify</button>
+    </form>
+</div>
+{% endblock %}

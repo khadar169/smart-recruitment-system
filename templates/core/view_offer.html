@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="offer-preview-container">
+    {% if offer.status == 'Fake' %}
+        <div class="alert-banner danger">
+            <i class="fas fa-exclamation-triangle"></i> WARNING: This offer is flagged as FAKE!
+        </div>
+    {% elif offer.status == 'Suspicious' %}
+        <div class="alert-banner warning">
+            <i class="fas fa-exclamation-circle"></i> CAUTION: Suspicious keywords detected.
+        </div>
+    {% else %}
+        <div class="alert-banner success">
+            <i class="fas fa-check-circle"></i> VERIFIED OFFER
+        </div>
+    {% endif %}
+
+    <div class="paper-sheet">
+        <div class="letter-head">
+            <h1>{{ offer.company_name }}</h1>
+            <p>Date: {{ offer.created_at|date:"F d, Y" }}</p>
+        </div>
+        
+        <div class="letter-body">
+            <p>Dear <strong>{{ offer.candidate_name }}</strong>,</p>
+            <p>We are pleased to offer you the position of <strong>{{ offer.role }}</strong> at {{ offer.company_name }}.</p>
+            <p>Your annual compensation will be <strong>{{ offer.salary }}</strong>.</p>
+            <p>We look forward to having you join us on <strong>{{ offer.joining_date }}</strong>.</p>
+            <br>
+            <p>Sincerely,</p>
+            <p>HR Department</p>
+            <p>{{ offer.company_name }}</p>
+        </div>
+
+        <div class="watermark {{ offer.status|lower }}">{{ offer.status }}</div>
+        
+        <div class="digital-footer">
+            <small>Offer ID: {{ offer.unique_id }}</small>
+            <div class="qr-placeholder">Scan to Verify</div>
+        </div>
+    </div>
+
+    <button onclick="window.print()" class="btn-3d secondary">Download PDF</button>
+</div>
+{% endblock %}

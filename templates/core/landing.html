@@ -1,0 +1,47 @@
+{% extends 'base.html' %} {% block content %}
+<section class="hero-section">
+  <div class="hero-content">
+    <h1 class="glitch-text" data-text="Smart Recruitment">Smart Recruitment</h1>
+    <h2>& Offer Letter Verification</h2>
+    <p>
+      Secure your hiring process with AI-powered fraud detection and 3D
+      verification.
+    </p>
+    <div class="cta-buttons">
+      <a href="{% url 'generate_offer' %}" class="btn-3d primary"
+        >Create Offer</a
+      >
+      <a href="{% url 'verify_offer' %}" class="btn-3d secondary">Verify Now</a>
+    </div>
+  </div>
+  <div class="hero-3d-element">
+    <!-- 3D Element handled by Three.js or CSS -->
+    <div class="floating-card">
+      <i class="fas fa-file-contract"></i>
+      <span>Verified</span>
+    </div>
+    <div class="floating-card delay-1">
+      <i class="fas fa-user-check"></i>
+      <span>Secure</span>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card glass-panel">
+    <i class="fas fa-robot"></i>
+    <h3>AI Detection</h3>
+    <p>Scans for scam keywords automatically.</p>
+  </div>
+  <div class="feature-card glass-panel">
+    <i class="fas fa-cube"></i>
+    <h3>3D Verification</h3>
+    <p>Interactive verification checkpoints.</p>
+  </div>
+  <div class="feature-card glass-panel">
+    <i class="fas fa-database"></i>
+    <h3>Secure DB</h3>
+    <p>Powered by MySQL & Django security.</p>
+  </div>
+</section>
+{% endblock %}

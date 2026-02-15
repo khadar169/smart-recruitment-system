@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Recruitment & Verification</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  </head>
+  <body>
+    <div id="bg-canvas"></div>
+
+    <nav class="glass-nav">
+      <div class="logo"><i class="fas fa-shield-alt"></i> SecureRecruit</div>
+      <ul class="nav-links">
+        <li><a href="{% url 'landing' %}">Home</a></li>
+        <li><a href="{% url 'generate_offer' %}">Generate Offer</a></li>
+        <li><a href="{% url 'verify_offer' %}">Verify Offer</a></li>
+        <li><a href="{% url 'report_fraud' %}">Report Fraud</a></li>
+        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+      </ul>
+    </nav>
+
+    <main class="content-wrapper">{% block content %}{% endblock %}</main>
+
+    <footer class="glass-footer">
+      <p>&copy; 2026 Smart Recruitment System. Secure & Verified.</p>
+    </footer>
+
+    <script src="{% static 'js/three_scene.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+  </body>
+</html>
